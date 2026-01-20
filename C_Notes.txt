@@ -1,0 +1,1123 @@
+The file extension is .c
+
+Steps to execute in terminal
+	1. gcc <filename>.c
+	2. ./a.exe
+	
+Default : 
+	#include <stdio.h>
+	int main()
+	{
+	printf("Hello World");
+	return 0;
+	}
+	
+Complation Order
+	Source file > pre-processor > compiler > assembler > linker
+
+-Wall enables compiler's warning messages
+-o specifies the output file's name
+
+Single line comment : //
+Multi line comment : /*text here*/
+Comments can't be nested
+
+
+TOKENS IN C
+	Punctuators
+		[] - Arrays
+		{} - Blocks of executable code
+		() - function calls and function parameters
+		, - seperates parameters
+		: - invokes an initialization list
+		; - statement terminator
+		* - used to make pointer variables and multiplication
+		= - assignment operator
+		# - pre processor
+		. - dot operator 
+		~ - bitwise complement operator
+		\n - new line
+		
+	Keywords
+		reserved words with predefined meanings
+			32 keywords
+				auto
+				break
+				case
+				char
+				const
+				continue
+				default
+				do
+				double
+				else
+				enum
+				extern
+				float
+				for
+				goto
+				if
+				int
+				long
+				register
+				return
+				short
+				signed
+				sizeof
+				static
+				struct
+				switch
+				typedef
+				union
+				unsigned
+				void
+				volatile
+				while
+	Strings
+		Array of characters
+	Operators
+		Unary, Binary, Ternary
+	Identifiers
+		names given to variables, functions, arrays etc.
+		They must begin with a letter A-Z or an underscore and can be followed by letters, digits & underscores
+	Constants
+		they can be integers, floating-point numbers, characters or strings
+	
+	
+To declare variables : <datatype> <variable_name>;
+
+printf("%d", varInt); prints varInt
+variables can be modified by reassigning a value
+
+Constants can be declared by the keyword 'const'. Constants are immutable. 
+Constants need to be initialized at the time of declaration
+	Example: const datatype name = value;
+
+constants can also be created using #define
+	Example : #define constantname value
+
+constants can also be created using enum.
+	Example : enum VARS {var=42};
+	
+NOTE : A variable is only accessible within the scope
+
+%.2f prints floats
+
+
+TYPE			DECLARATION 	 VARIABLE_CHANGE 	POINTER_ADDRESS_CHANGE
+
+ptr to var		int * ptr			  Yes					Yes
+
+ptr to const	const int * ptr		   No 					Yes
+				int const*ptr
+
+const ptr 		int * const ptr 	  Yes 					No
+to var
+
+const ptr 	  const int* const ptr     No 					No
+to const
+
+
+pointers point to the address of a variable. int* const ptr = &i
+
+SCOPES
+	Global - declared outside {}
+	Local - declared inside {}
+	
+	global variables can be accessed from other files
+		Syntax : extern int a; -> given that a has been declared inside another file
+		
+	if there is a global varaible and a local variable with the same 
+	name, within the local scope, the local variable prevails.
+	
+LINKAGES
+	Linkage is a property that describes how variables should be linked by the linker
+	
+	Internal Linkage:
+		it isn't accessible outside the translation unit it is declared in. It is 
+		implemented by the keyword static.
+	
+	External Linkage:
+		it is accessible outside the translation unit.
+		Keyword : extern
+	
+	If a function is declared glovally but a value it uses is declared with 
+	internal linkage then the function can be accessed globally.
+	
+DATA TYPES IN C
+
+	Basic Data Types
+		int
+			-2.1 billion to +2.1 billion
+			4 bytes
+			%d
+		float
+			1.2E-38 to 3.4E+38
+			4 bytes
+			%f
+		double
+			1.7E-308 to 1.7E+308
+			8 bytes
+			%lf
+		char
+			stores a single character
+			1 byte
+			%c
+		bool
+			
+		void
+			variables of void datatype are not allowed.
+			it is only usable for pointers, function return type & parameters.
+	Derived Data Types
+		array
+		pointer
+		function
+	User Defined Data Types
+		union
+		structure
+		enum
+	
+	unsigned int - 0 and positive numbers, 4 bytes
+	short int - -32,768 to 32,767 , 2 bytes
+	long int - more than int, 4 bytes
+	unsigned short int - 2 bytes
+	
+	the sizeof() operation gives us the size of any variable
+	
+	Suffixes after integers : 
+		unsigned int - u/U
+		int - no suffix
+		long int - l/L
+		unsigned long int - ul/UL
+		long long int - ll/LL
+		unsigned long long int - ull/ULL
+	
+LITERALS
+	they are constant values assigned to bariables(can't be changed). They occupy memory but 
+	do not have references like variables.
+	
+	Type conversion is converion of datatype & occurs only if conversion is possible, when required.
+	
+	1. Int Literals
+		they are of two types - prefixes and decimal-literal
+		
+		a. Prefixes
+			(i) Decimal literal : doesn't start with a 0 prefix
+			(ii) Octa literal : prefix 0
+			(iii) Hex literal : prefix 0x or 0X
+			(iv) Binary literal : prefix 0b or 0B
+	
+	2. Floating point literals
+		they are of two types, decimal form and exponential form.
+	
+	3. Character literals
+		only for one character
+	
+	4. String literals
+		char name[] = "My String";
+		%s is the format identifier to print
+		
+
+ESCAPE SEQUENCE
+	It is used to represent the characters that cannot be normally used. Output depends on compiler
+	
+	\a
+		generates an alarm sound
+	\b
+		Transfers the cursor one character back with or without deleting(depends on compiler)
+			Example : printf("Hello \b\b\b\b\b\bHi")
+			Output : Hi	
+	\n
+		For a new line
+	\t
+		For a horizontal tab space
+	\v
+		For a vertical tab space
+	\r
+		It is the carriage return character.
+		Returns cursor to the beginning of the same line
+	\\
+		print '\' int output
+	\' and \"
+		to print apostrophes
+	\?
+		prints '?'
+	\ooo
+		ooo is one to three octal digits
+		octal gets converted to decimal which is the ASCII value for a symbol
+	\xhh
+		hh is one or more hexadecimal digits
+		gets conv to decimal then ASCII character.
+	\f
+		form feed : used to move cursor to start of next logical page
+	\0
+		NULL : represents NULL characters
+
+BOOLEAN VALUES
+	Three ways:
+		1. Using header file <stdboo.h>
+			#include <stdbool.h>
+			#include <stdio.h>
+			
+			int main(){
+				bool a = true;
+				bool b = false;
+				printf("%d\n", a);
+				printf("%d", b);
+				return 0;
+			}
+			
+			Output : 0
+					 1
+					 
+		2. Using enumeration type
+			typedef enum {false, true} bool;
+			int main(){
+				bool a = true;
+				bool b = false;
+				printf("%d\n", a);
+				printf("%d", b);
+				return 0;
+			}
+			
+		3. Using define to declare boolean values
+			#define bool int
+			#define false 0
+			#define true 1
+			
+		Bools can be used in conditional statements, loops, and bool can be a return type.
+		
+		
+INTEGER PROMOTION
+	smaller datatypes like char, short int etc. take less number of bytes than 
+	int and are automatically promoted to int or unsigned int
+	
+	Example : for arithmetic, they need to be converted to int or unsigned int
+	
+	EX2: 
+		char a = 0xfb;
+		unsigned char b = 0xfb;
+		printf("a=%c\n", a);
+		printf("b=%c", b);
+		
+		if(a==b){
+			printf("\nSame");
+		}else{
+			printf("\nNot same");
+		}
+		
+	Output : 
+		a = ?
+		b = ?
+		Not same
+		
+	Not same is printed as the datatypes of a&b are diff, one is signed and 
+	the other is unsigned. So converted values are diff(a=-5, b=251 in decimal)
+	
+CHARACTER ARITHMETIC
+	Ex1:
+		char ch1 = 125, ch2 = 10;
+		ch1 = ch1 + ch2;
+		printf("%d\n", ch1);
+		printf("%c\n", ch1-ch2-4);
+		return 0;
+	
+	Output: -121
+			y
+			
+	NOTE : Make sure while using %c specifier that int value shouln't exceed 
+	127, Conversion is to ASCII code. The int representing a char is the char's ASCII code.
+	
+TYPE CONVERSION
+	Two types :
+		1. Implicit, by compiler
+		2. Explicit, by programmer
+	
+	Implicit Conversion(Type coercion)
+		long double > double > float > long long > unsigned > long > unsigned int > int > short int > char > bool
+		
+		Ex : 
+			int n1 = 5;
+			float n2 = 4.5;
+			float result = n1+n2;
+			printf("%d", result);
+			
+		Output : 9.5
+		
+		Implicit conversion occurs when:
+			1. Conversion rank
+			2. When value is assigned to a variable of a different type
+			3. When operators are used on operands of different types
+			4. Promotion
+			5. Demotion
+		
+	Explicit Conversion(Type casting)
+		
+		Syntax : (type)expression
+		
+		Ex : 
+			float n1 = 7.9;
+			int n2;
+			n2 = (int)n1;
+			printf("%d", n2);
+			
+		Output : 7
+		
+		
+INPUT/OUTPUT
+	printf & scanf belong to io library <stdio.h>
+	
+	Syntax : printf("formatted_string:, variables/values);
+	
+	Strings can be printed directly
+	
+	fputs() is used to output strings to files but we can also 
+	use it to print strings to the console screen
+	
+	Input Syntax : scanf("formatted_string", address of values/variables)
+	
+	Ex : 
+		int age;
+		printf("Enter your age : ");
+		scanf("%d\n", &age);
+		printf("%d", age);
+	(or)
+		scar str[100]; --> Array to hold the input string
+		scanf("%s", str);
+	
+	NOTE : scanf() can't handle spaces and stops at the first blankspace. We can use fgets() instead.
+	
+	fgets() Syntax : fgets(str, n, stdin);
+		n is max number of characters to read
+		stdin represents input reading from the keyboard
+		
+
+FORMAT SPECIFIERS
+	short int - %hd
+	unsigned short int - %hu
+	unsigned int - %u
+	int - %d
+	long int - %ld
+	unsigned long int - %lu
+	long long int - %lld
+	unsigned long long int - %llu
+	char - %c
+	float - %f
+	float upto two decimal places - %.2f
+	double - %lf
+	long double - %Lf
+	scientific notation of floats - %e or %E
+	octal - %o
+	hexadecimal - %x
+	string - %s
+	address - %p
+	
+NOTE : %% prints the character '%'
+	
+INPUT/OUTPUT FORMATTING
+	Some symbols are kept between '%' & format specifiers are
+		1. - sign tells left alignment
+		2. A number after '%' specifies the minimum field width to be printed if the 
+		   characters are less than the size of the width the remaining space is filled with 
+		   space and if it is greater then it is printed as it is without truncation
+		3. A period symbol seperates field width with precision
+	
+BREAKDOWN OF FORMAT SPECIFIER
+	%[flags][width][.precision][length]specifier
+	
+	width dentoes minimum number of characters that will be printed
+	
+	meaning of precision varies with datatype
+		- for integral data it specifies minimum characters(prints zeroes to fill)
+		- for float/double it specifies number of digits to be printed after decimal point
+		- for string, length of string
+		
+	length specifies the length of datatype in the memory
+		h: with short int & unsigned short int
+		l: with long int & unsigned long int
+		L: with long double
+	
+NOTE : Right align can be done by printf("%xs", str). x is an int > length of the string.
+
+	the precision sub-specifier adds leading zeroes to the integer
+	
+	Ex : 
+		n = 2451;
+		printf("%.10d\n", n);
+	Output :
+		0000002451
+		
+
+SCANF() 
+	Return value : 
+	>0 => success
+	0 => no value assigned
+	<0 => error
+	
+NOTE : & is used to specify address
+	
+	two integers as input:
+		int a, b;
+		scanf("%d %d", &a, &b);
+		printf("%d %d", a, b);
+		
+	while using scanf(), for strings, spaces won't be read
+
+SCANSET CHARACTERS
+	Syntax : scanf("%[set]", variable);
+	
+	NOTE : to read whitespaces -> scanf("%[^\n]s", name);
+	
+	it reads an entire line up until \n newline is encountered
+	
+	NOTE : scansets are case sensitive
+	
+	if first character of scanset is ^ then the specifier will stop reading after
+	first occurence of the character after ^. This is why [^\n] reads everything upto new line
+	
+	NOTE : gets() is unsafe to use as there is no way to know how many 
+	characters get used. Hence its better to use fgets()
+	
+FORMATTED I/O FUNCTIONS
+	We can use format specifiers in these functions
+	
+	sprintf()
+		Syntax : sprintf(array_name, "format_specifier", variable_name);
+		prints string into a character array instead of printing on console screen
+	
+	sscanf()
+		Syntax : sscanf(array_name, "format_specifier", variable_name);
+		reads data from character array instead of console screen
+		
+	
+UNFORMATTED I/O FUNCTIONS
+	Only for character & char array datatypes
+	for this we need to #include <conio.h>
+	
+	getch()
+		Syntax : getch();
+		reads a single character from keyboard but doesn't display on 
+		console screen and immediately returned wihtout pressing enter key
+	
+	getche()
+		Syntax : getche();
+		same as getch but it pritns on console screen
+	
+	getchar()
+		Syntax : getchar();
+		reads only the first single character from keyboard irrespective of 
+		how many are typed and reads on char at a time until and unless enter key is pressed
+	
+	putchar()
+		Syntax : putchar(variable_name);
+		displays one char at a time
+		
+	gets()
+		gets a character string
+			char str[length];
+			gets(str);
+			
+	puts() (doesn't require conio.h)
+		displays a char string
+		puts(variable);
+	
+	putch()
+		displays single char at current cursor location
+		
+		
+OPERATORS
+	Logical AND -> &&
+	Logical OR -> ||
+	Logical NOT -> !
+	
+	& -> address of variable
+	* -> deference operator (pointers)
+	. -> member selection via object name
+	-> -> member selection via pointer
+	
+	Bitwise operators
+		& - Bitwise AND
+		| - Bitwise OR
+		^ - Bitwise XOR
+		~ - Bitwise first complement(flips all the set and unset bits on the number)
+		<< - Bitwise left shift (shifts bits to left by a given number of positions i.e.
+								 multiplies number by 2 for each shift)
+		>> - Bitwise right shift (shifts bits to right by a given number i.e. 
+								  divides number by 2 for each shift)
+		
+	Any operator followed by = is an assignment operator. This implies that 
+	the left operand is operated with right operand and the result is assigned to the left operand	
+	
+	Conditional Operator(?:)
+		Syntax : condition ? result if true : result if false
+		it is the only ternary operator in C
+		
+	a++  --> updated after usage
+	++a  --> updated before usage
+	
+	| << and >> shouln't be used for negative numbers
+	| bitwise or of two numbers is simply the sum of thsoe two numbers if there is no carry involved
+	| bitwise operators shouldn't be used in place of logical operators
+	| << and >> are equivalent to multiplying by 2 and dividing by 2
+	| & quickly checks if a number is odd or even. If x&1 is zero then it is even, 
+	  if its is non-zero then it is odd.
+	| ~ operator should be used carefully as if its stored in 
+	  an unsigned variable it may result in a large number
+	
+	In the AND operator, it only evaluates the further conditions if 
+	the ones it has evaluated so far are all true
+	
+	In the OR operator, if and operand is found to be true it won't evaluate the rest
+	
+	sizeof() operator is a compile-time operator. Compile-time refers to 
+	the time at which the source code is converted to a binary code. It 
+	can be used to determine the size of an array
+	
+	n = sizeof(Array)/sizeof(one term of the array)
+	
+
+OPERATOR PRECEDENCE AND ASSOCIATIVITY
+	Precedence tells which operators should be evaluated first
+	Associativity determines the direction (L to R | R to L)
+	
+	Ex:
+		In 100/5%2 as / and % have same precendence hence leftmost operation is performed first
+		
+
+	Precedence Order : 
+		Tier 1 -> 	(), [], ., ->, ++, -- (postfix)
+		Tier 2 -> 	++, --(prefix), +, -(unary), !, ~, (type), *(deference), &(address), sizeof
+		Tier 3 -> 	*, /, %
+		Tier 4 -> 	+, -
+		Tier 5 -> 	<<, >>
+		Tier 6 -> 	<, <=, =>, >
+		Tier 7 -> 	==, !=
+		Tier 8 -> 	& (binary)
+		Tier 9 -> 	^
+		Tier 10 -> 	|
+		Tier 11 ->	&&
+		Tier 12 -> 	||
+		Tier 13 -> 	?:
+		Tier 14 -> 	=, +=,-=, *=, /=, %=, &=, ^=, |=, <<=, >>=
+		Tier 15 -> 	,
+		
+	NOTE : Chaining of comparision operators is not possible in C
+	
+	
+CONDITIONAL PROGRAMMING
+	if, else, else-if : 
+		if(condition1)
+		{
+			//code1
+		}
+		else if(condition2)
+		{
+			//code2
+		}
+		else
+		{
+			//code3
+		}
+	
+	NOTE : Nested conditions are a thing.
+	
+	switch case : 
+		switch(parameter)
+		{
+		case a:
+			//code1
+			break;
+		case b:
+			//code2
+			break;
+		default:
+			//code3
+			break;
+		}
+	
+	The break keyword is used to break iteration. 
+	If break isn't used in switch cases all cases are executed.
+	
+	The continue keyword is used to break iteration.
+	
+	The 'goto' statement aka unconditional jump helps reach a certain point in the function
+	
+	Ex : 
+		int main(){
+			int n=1;
+		label:
+			printf("%d", n);
+			n++;
+			if(n<=10){
+				goto label;
+			}
+			return 0;
+		}
+		
+	Output : 1 2 3 4 5 6 7 8 9 10
+	
+	Ranges can be used in cases in switch cases
+	
+	Syntax : case a...b:
+	a is the lower limit, b is the upper limit.
+	
+
+LOOPS IN C
+	Loops are of two types.
+		1. Entry controlled ( for loops & while loops )
+		2. Exit controlled (do-while)
+	
+	for loop : 
+		
+		for(initialization; condition; updation){
+			//code
+		}
+		
+	while loop :
+		
+		while(condition){
+			//code
+			//updation code
+		}
+		
+	do-while : 
+		
+		do{
+			//code
+			//updation code
+		}while(condition);
+		
+		
+FUNCTIONS IN C
+	
+	Syntax : 	return_type function_name(parameter_list){
+					//code
+				}
+				
+	
+	User-defined functions
+		1. Function prototype
+			The prototype doesn't contain the body of the function. It informs 
+			the compiler about the existence of a user defined function
+		2. Function definition
+			It is the body of the function
+		3. Function call
+			It is the part which calls the function
+			
+	
+	Variadic functions
+		Variadic function have a variable number of arguments and the first argument is fixed
+		
+		NOTE : It requires the <stdarg.h> library
+		
+		Syntax : returntype name(fixed_arg, ...){} 
+		
+		To use variable arguments :
+			1. Create variable argument list
+				Syntax : va_list listname;
+				
+			2. Initialize the argument list
+				Syntax : va_start(listname, type);
+				
+				listname is the list to initialize
+				fixed_arg is the last fixed arg before the variable arguments
+				
+			3. Retrieve Arguments
+				Syntax : va_arg(listname, type);
+				
+				type is the type of argument to retrieve
+				
+			NOTE : number of times it is called shouldn't exceed the number of parameters passed
+			NOTE : It is important to not mix up the type of the arguments
+			
+			4. Clean up
+				Syntax : va_end(list);
+				
+		
+		Variadic function can be used with mixed arguments too by using 
+		an if statement to sort variable type
+		
+		
+		Parameters can be passed in two ways : 
+			1. Call by value
+				This directly calls the variable by name instead of its address.
+				A copy of the variable's value is passed instead of the actual value.
+				This method won't cause any changes to the original variable.
+				
+			2. Call by reference
+				This calls the variable by its address.
+				The original variable is passed.
+				This method causes changes to the original varaible.
+				
+
+FUNCTION PROTOTYPE IN C
+	If the function prototype is missing in C, the compiler gives two warnings : 
+		1. Implicit declaration warning.
+			This shows that the compiler cannot find the function with the given name.
+			
+		2. Incorrect return type warning. (in a case where the function should return a non-integer value)
+			The other warning is due to the facct that the compiler assumes the return type to be 
+			int by default in case of missing return type
+		
+	NOTE : Always define the function before calling it.
+	
+	
+	Function Declaration v/s Function Prototype
+		Function Declaration tells about the existence of a function. The function prototype also 
+		tells about the signature of the function. A function prototype is a function declaration that 
+		provides the function's name, return type, and parameter list without including the function body.
+		Declaration is typically used in header files to declare functions wheras 
+		the prototype is used to declare functions before their actual definitions
+		
+		Declaration Syntax : returntype functionname();
+		Prototype Syntax : returntype functionname(parameterlist);
+		
+RETURNING MULTIPLE VALUES FROM A FUNCTION
+	Usually a code can only return one value, but there are workarounds.
+	
+	We can use structures by making the function's return type a structure
+	Syntax : 
+		struct A{
+			int a;
+			char c;
+		};
+		
+	Function prototype:
+		struct A func(){
+			struct A r;
+			r.a = 10;
+			r.c = 'z';
+			
+			return r;
+		}
+		
+	
+	We can also use arrays if the values to be returned are of the same type.
+	NOTE : The array should either be static or should be dynamically allocated so that 
+		   they don't get destroyed when the function ends.
+	
+	Ex : 
+		#include <stdio.h>
+		
+		int* func(){
+			static int arr[2] = {10, 20};
+			return arr;
+		}
+		
+	
+	We can also use pointers. This method is technically not for returning but 
+	writing the result of the function in the address already passed as parameters.
+	Ex : 
+		#include<stdio.h>
+		
+		void foo(int* a, int* c){
+			*a = 20;
+			*c = 'z';
+		}
+		
+		int main(){
+			int a;
+			char c;
+			foo(&a, &c);
+			
+			printf("a=%d, c=%d", a, c);
+			return 0;
+		}
+		
+	
+MAIN FUNCTION IN C
+	Syntaxes:
+		int main(){}
+		int main(void){}
+		main(){}
+		void main(){}
+		void main(void){}
+		
+	NOTE : The void return type is supported but it isn't recommended as the OS may not
+		   get any notification about the program execution if no value is returned.
+		   Type mismatch may create an error in the values.
+	
+	The main function is called by the OS.
+	The user has to provide arguments at the time of starting program from the command line.
+	Hence, these arguments are also called as command line arguments.
+	
+	returntype main(int argc, char *argv[]){
+		//Code here...
+	}
+	
+	argc : Stands for ARGument Count, it is an int variable that stores 
+		   the number of command line arguments passed
+		   
+	argv : Stands for ARGument Vector, it is an array of character pointers
+		   listing all the arguments
+		   
+		   
+CALLSBACKS IN C
+	It is a function that is passed as an argument to another code. It is passed through a function pointer.
+	
+	Ex : 
+		#include<stdio.h>
+		
+		void A(){
+			printf("This is function A");
+		}
+		
+		void B(void(*ptr)){
+			(*ptr)();	//Callback to A
+		}
+		
+		int main(){
+			void (*ptr)() = &A;		//function pointer to A()
+			B(ptr);
+			return 0;
+		}
+	
+	1. Define the callback function
+	2. Declare a function pointer
+	3. Pass the function pointer
+	4. Invoke the callback function
+	
+	Applications of Callback : 
+		event-driven programming
+		sorting algorithms
+		asynchronous operations
+		custom behaviours
+	
+	
+NESTED FUNCTIONS (Not recommended by me)
+	Generally nested functions are not allowed in C but
+	the GCC compiler provides feature of nesting functions as an extension.
+	
+	Trampolines are the small pieaces of code generated at runtime when the nested function
+	are called outside their scope. When the address of a nested function is taken, 
+	a trampoline is created and its address is return which has two pieces of information
+		1. The real address of nested function code
+		2. The address of enclosing function stack frame
+		
+	Due to this, the nested function can also access the variables from the enclosing
+	fucntion. It is called lexical scoping
+	
+	Ex : 
+		#include<stdio.h>
+		
+		void print(void(*functionparamter)()){
+			functionparameter();
+		}
+		
+		void outer(int x){
+			int y = 10;
+			void inner(){
+				printf("%d\n", x+y);
+			}
+			
+			void(*fp)() = &inner;
+			
+			print(fp);
+		}
+		
+		int main(){
+			outer(5);
+			return 0;
+		}
+	
+	The effective lifetime of the nested function is till the stack frame of enclosing function exists.
+	
+	The _Noreturn specifier is used to indicate that a function does not return a value. This helps
+	the compiler optimize to code and issue warnings if a function with _Noreturn is incorrectly
+	expected to return a value.
+	
+	NOTE : _Noreturn is deprecated. [[noreturn]] attribute is used instead.
+	
+	Ex : 
+		#include <stdio.h>
+		#include <stdlib.h>
+
+		_Noreturn void func() {
+			printf("Exiting program...\n");
+  
+			// Terminate the program without returning
+			exit(0);  
+		}
+
+		int main() {
+			printf("Program started.\n");
+  
+			// This will not return control back to main
+			func(); 
+			printf("This line will never be reached.\n");
+			return 0;
+		}
+		
+	NOTE : exit(0); terminates the entire program from running once called.
+	
+
+__func__ IDENTIFIER IN C
+	It gives the name of the function
+	Ex :
+		printf("%s", __func__);
+	
+	This identifier is implicitly so we must not seperately define it in the header
+	
+	There are __FILE__ and  __LINE__ identifiers too
+	
+
+<math.h> LIBRARY
+	It defines various mathematical functions
+	
+	1. double ceil (double x)
+		It returns the smallest integer value greater than or equal to x
+		Syntax : 
+			double ceil(double x);
+		
+		Ex : 
+			printf("%.1lf\n", ceil(var));
+			
+	2. double floor (double x)
+		It returns the largest integer value less than or equal to x.
+		Syntax : 
+			double floor(double x);
+		
+		Ex :
+			printf("%.1lf\n", floor(var));
+			
+	3. double fabs (double x)
+		Syntax : 
+			double fabs(double x)
+		
+		Ex : 
+			printf("%lf\n", fabs(a));
+	
+	4. double log (double x)
+		It returns the natural logarithm of x
+		Syntax : 
+			double log(double x)
+		
+		Ex : 
+			printf("%lf", log(x));
+	
+	5. double log10(double x)
+		It returns the logarithm to base 10 of x
+		Syntax : 
+			double log10(double x);
+		Ex :
+			printf("%lf", log10(x));
+			
+	6. double fmod(double x, double y)
+		It returns the remainder of x divided by y
+		Syntax : 
+			double fmod(double x, double y);
+		Ex : 
+			printf("%lf", fmod(a, b));
+			
+	7. double sqrt(double x)
+		It returns the square root of x
+		Syntax : 
+			double sqrt(double x);
+		Ex : 
+			printf("%lf", sqrt(a));
+			
+	8. double pow(double x, double y)
+		It returns x^y
+		Syntax :
+			double pow(double x, double y)
+		Ex : 
+			printf("%lf", pow(a, b));
+			
+	9. double modf(double x, double *integer)
+		It returns the fractional part and sets integer to the integral part
+		Syntax :
+			double modf(double x, double *integer)
+		Ex : 
+			double x, factpart, intpart;
+			x = 8.123456;
+			factpart = modf(x, &intpart);
+			
+			printf("Integral part = %lf\n", intpart);
+			printf("Fractional part = %lf\n", factpart);
+	
+	10. double exp(double x)
+		It returns the value of e^x
+		Syntax :
+			double exp(double x);
+		Ex : 
+			printf("%lf", exp(x));
+			
+	11. double cos(double x)
+		It returns cos of the radian angle x
+		Syntax :
+			double cos(double x);
+		Ex : 
+			printf("%lf", cos(x))
+			
+	12. double acos(double x)
+		It returns the arc cos of x in radians(cos inverse of x)
+		Syntax :
+			double acos(double x);
+		Ex :
+			printf("%lf", acos(x));
+			
+	13. double tanh(double x)
+		It returns the hyperbolic tan of x
+		Syntax :
+			double tanh(double x);
+		Ex : 
+			printf("%lf", tanh(x));
+	
+ARRAYS IN C
+	C is a zero index based language
+	Arrays are declared by
+		Syntax : data_type array_name[size];
+	When array is declared the values contain some garbage values up until 
+	the values are initialized unlike java(where zero is the default).
+	
+	We don't need to mention the size of the array if declaration and initialization are done at the same time.
+	We can also partially initialize the array.
+	
+	Elements can be accessed by
+		Syntax : array_name[index];
+	Array elements can be updated by assignment operator (=)
+	
+	Array traversal is the process in which we visit every element of the array in a specific order(using loops)
+	
+	the sizeof() operator only works in the scope in which the array is declared.
+	
+	Arrays and pointers are closely related to each other such that
+	we can use pointers to perform all the possible operations of the array.
+	
+	The array name is a constant pointer to the first element of the array and the array decays to
+	the pointers when passed to the function. Printing the pointers will lead to printing the 
+	memory location in hexadec.
+	
+	In C, arrays are passed to functions through pointers, as the array name decays to
+	a pointer to the first element. So, we also need to pass the size of the array to the function.
+	
+	Ex : 
+		void printArray(int arr[], int n){}
+	
+	Multi-dimensional arrays exist in C.
+	Syntax :
+		type array_name[size1][size2]...[sizen];
+		
+	Properities of C Arrays :
+		1. Fixed size collection
+		2. Homogeneous elements
+		3. Indexing in array
+		4. Dimensions of array
+		5. Contiguous storage
+		6. Random Access
+		7. Array name relation with pointer
+		8. Bound checking
+		9. Array decay
+		
+	Advantages of array in C
+		1. Random and fast access of elements using the array index.
+		2. Use of fewer lines of code as it creates a single array of multiple elements.
+		3. Traversal through the array become easy using a single loop.
+		4. Sorting becomes easy as it can be accomplished by writing fewer lines of code.
+		
+	Disadvantages of array in C
+		1. C arrays are not dynamic they only allow a fixed number of elements to be
+		   entered which is decided at the time of declaration.
+		   
+		2. Insertion and deletion of elements can be costly since the elements are
+		   are needed to be rearranged after insertion and deletion.

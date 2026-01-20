@@ -1,0 +1,128 @@
+CREATE DATABASE <db_name>;
+CREATE DATABASE IF NOT EXISTS <db_name>; (creates a database iff the database with this name doesn't exist, doesn't throw an error)
+
+USE <db_name>;
+
+
+DROP DATABASE <db_name>;
+DROP DATABASE IF EXISTS <db_name>; (deletes iff the database already exists
+
+SHOW DATABASES;
+SHOW TABLES;
+
+
+CREATE TABLE <table_name>(
+	<col_name> <DataType> <Constraint>,
+	id INT PRIMARY KEY,
+	name VARCHAR(50),
+	age INT NOT NULL
+);
+
+CREATE TABLE expl_constraint (
+	id INT PRIMARY KEY,
+	city VARCHAR(50),
+	age INT,
+	CONSTRAINT age_check CHECK (age >= 18 AND city="Delhi")
+);
+
+CREATE TABLE expl_constraint (
+	age INT CHECK (age >= 18)
+);
+
+INSERT INTO <table_name>
+(<col1>, <col2>) 
+VALUES
+(<firstdata1>, <firstdata2>)
+(<seconddata1>, <seconddata2>); ; 
+
+SELECT * FROM <table_name>;
+SELECT <col_name>, <col2_name> FROM <table_name>;
+SELECT DISTINCT <col_name> FROM <table_name>;
+SELECT <col_name> IN (<list_of_col_data>);
+
+SELECT <col_names> FROM table_name
+WHERE <conditions>;
+
+SELECT * FROM <table_name> LIMIT <max_limit>;
+
+SELECT * FROM <table_name>
+ORDER BY <col_name> ASC;
+
+SELECT * FROM <table_name>
+ORDER BY <col_name> DESC;
+
+DROP TABLE <table_name>;
+
+---------------------------------------------------------------------------
+Datatypes : 
+
+CHAR(n) - string(0-255) can store characters of fixed length
+VARCHAR(n) - string(0-255) can store characters up to given length
+BLOB(n) - string(0-65535) can store binary large object
+INT - integer(4 byte)
+TINYINT - integer(-128 to 127)(1 byte)
+BIGINT - integer(-9,223,372,036,854,775,808 to 9,223,372,036,854,775,807)
+BIT(x) - can store x-bit values where x ranges from 1 to 64
+FLOAT - Decimal number with precision to 23 digits
+DOUBLE - Decimal number with precision of 24 to 53 digits
+BOOLEAN - 0 or 1
+DATE - date in YYYY-MM-DD format from 1000-01-01 to 9999-12-31
+YEAR - year in 4 digits format from 1901 to 2155
+
+we can specify SIGNED or UNSIGNED (UNSIGNED will extend the range like 0 to 255 for tinyint) 
+---------------------------------------------------------------------------
+Constraints : 
+
+NOT NULL - columns cannot have a null value
+UNIQUE - columns must have unique values
+PRIMARY KEY - makes a column unique & not null but used only for one column
+FOREIGN KEY - prevent actions that would destroy links between tables (makes it a foreign key)
+DEFAULT <default_value> - sets the default value of the column
+CHECK (<condition>) - it can limit the values allowed in a column
+
+
+
+Note : 	Primary Key can be defined in a table by explicitly mentioning 
+	PRIMARY KEY (<column_name>, <second_column_name>)
+	in the table definition.
+
+	Foreign key can be defined in a table by explicitly mentioning 	FOREIGN KEY (<column_names>) REFERENCES <table_name>(PK of table)
+	in the table definition.
+
+	Check can be defined in a table by explicitly mentioning 
+	CONSTRAINT <constraint_name> CHECK (<condition>)
+---------------------------------------------------------------------------
+Operators : 
+
+Arithmetic Operators : 
++, -, *, /, %
+
+Comparision Operators : 
+=, !=, >, >=, <, <=
+
+Logical Operators : 
+AND, OR, NOT, IN, BETWEEN, ALL, LIKE, ANY
+
+Note : The values written in the between operator are inclusive of both
+
+Bitwise Operators : 
+&, |
+
+---------------------------------------------------------------------------
+Types of SQL Commands
+
+DDL - Data Definition Language - create, alter, rename, truncate & drop
+DQL - Data Query Language - select
+DML - Data Manipulation Language - insert, update & delete
+DCL - Data Control Language - grant & revoke permission to users
+TCL - Transaction Control Language - start transaction, commit, rollback 
+---------------------------------------------------------------------------
+Keys
+
+Primary Key
+It is a column (or set of columns) in a table that uniquely identifies each row. It is a unique ID. There is only one primary key and it should be NOT null.
+In the case of multiple columns, any subset except the entire subset of columns can be repeated but the entire collection of columns together always has unique values.
+
+Foreign Key
+A foreign key is a column(or set of columns) in a table that refers to the primary key(of another table?). There can be multiples foreign keys and they can have duplicate and null values.
+ 

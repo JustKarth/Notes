@@ -1,0 +1,148 @@
+Statuses of files
+	1. untracked : New files that git hasn't tracked yet.
+	2. modified : Changed files which haven't been committed.
+	3. staged : File is ready to be committed.
+	4. unmodified : Unchanged
+	
+modified/untrack -----add-------> staged -----commit--------> unchanged
+
+Git commands
+
+cd <repo_name> -> change directory (changes the file location where 
+						we run the commands through the terminal)
+
+cd .. -> exits the directory
+						
+ls -> list
+
+git init -> creates a new git repo
+
+git status -> gives the status of the repo
+
+git clone <url> -> creates a copy of a repo from github onto the computer.
+
+git add <filename> -> adds the file in the git working directory to 
+					  the git staging area
+					  
+NOTE : git add . -> adds all the files to be added to the staging area
+
+git commit -m "some message" -> commits changes
+
+git push origin main -> pushes the local repo content to the remote repo.
+						origin is the name of the remote repo where we clone 
+						our repo from.
+						
+git push -u origin main -> For doing multiple pushes, the -u part of the command
+						   tells that all the subsequent pushes are going to be
+						   done on the origin main branch, hence for further pushes
+						   we can just use 'git push'
+						   
+						   NOTE : main is the name of the branch.
+						
+mkdir <dir_name> -> makes a new directory inside the current directory
+
+git init -> makes the directory which we are in, into a git repo
+
+git remote add origin <link> -> adds a new remote  
+								(origin is the reference name of the repo)
+								
+git remote -v -> verifies the remote
+
+git branch -> tells us which branch we are at
+
+git branch -M <new_name> -> Used to rename branch
+
+git checkout <branch_name> -> moves us to the branch given
+
+git checkout -b <new_branch_name> -> creates a new branch and moves us to it
+
+git checkout -d <branch_name> -> deletes a branch
+	NOTE : to delete a branch we must not be at that branch. Hence, before
+		   deleting the branch, we must move to a new branch
+
+git pull origin main -> When we need to send local versions to remote we use push.
+						Hence, when we need to get the remote versions to local we 
+						use pull.
+						
+git log -> checks all the commits.
+						
+git reset <file_name> -> unstages the changes made before adding for the given file.
+
+git reset -> unstages the changes made before adding.
+
+git reset HEAD~1 -> resets one commit. HEAD stands for the latest commit and the
+					one stands for moving it back by one stage.
+
+git reset <commit_hash> -> it resets the version to the commit whose hash is given.
+						   (the version of the commit can be found from git log)
+
+git reset --hard <commit_hash> -> it does the same as the previous command but it also
+								  does the changes in the code editor
+
+
+Workflow: 
+	GitHub repo > clone > changes > add > commit > push
+
+BRANCHES : 
+
+	A branch is a different branch of the project that one works on. On github 
+	the 'main' branch is the default branch. The master branch in Git is not the 
+	main branch so we can rename the master branch as the main branch. Each branch
+	is meant to be for a seperate feature or aspect of the project.
+
+	The commits on different branches are different versions. We can later merge the
+	final version of all the branches combined.
+
+	Changes on one branch are not visisble to the other branch until they are merged.
+	
+	
+TO MERGE BRANCHES : 
+	WAY 1:
+		git diff <branch_name> -> to compare commits, branches, files, etc.
+								(the diff is compared between the branch we are at
+								and the branch we named)
+
+		git merge <branch_name> -> to merge branches. (the merge is done between the
+								branch we are at and the branch we named)
+	WAY 2:
+		Create a PR (Pull request)
+		It lets you tell others about changes you've pushed to a branch
+		in a repo in github.
+
+	MERGE CONFLICTS : 
+		If the two branches to be merged cannot be auto-merged i.e. there
+		is a conflict in the same line(s) of the two branches i.e. the code
+		is not the same in the two versions, the conflict needs to be resolved
+		between the developers of both the branches and a final version needs to
+		be merged with no conflict or one of the branches' code overrides the other 
+		in the merge.
+		
+		We need to manually decide which feature to keep.
+
+
+UNDOING CHANGES :
+	Case 1 : 
+		staged changes (added but not committed)
+		
+		git reset is used
+	
+	Case 2 : 
+		committed changes (1 commit)
+		
+		git reset HEAD-1
+		
+	Case 3 : 
+		committed changes (for multiple commits)
+		
+		git reset <commit_hash>
+		git reset --hard <commit_hash>
+		
+		
+FORK : 
+	A fork is a new repository that shares code and visibility settings
+	with the original "upstream" repository.
+	
+	Fork is a rough copy of the project.
+	
+	This is done on GitHub. This can be used to contribute to open source projects.
+
