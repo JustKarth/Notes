@@ -25,6 +25,24 @@ CREATE TABLE expl_constraint (
 	CONSTRAINT age_check CHECK (age >= 18 AND city="Delhi")
 );
 
+
+
+CREATE TABLE dept (
+	id INT PRIMARY KEY,
+	name VARCHAR(50)
+);
+
+CREATE TABLE teacher (
+	id INT PRIMARY KEY,
+	name VARCHAR(50),
+	dept_id INT,
+	FOREIGN KEY (dept_id)
+	ON UPDATE CASCADE
+	ON DELETE CASCADE
+);
+
+
+
 CREATE TABLE expl_constraint (
 	age INT CHECK (age >= 18)
 );
@@ -50,6 +68,97 @@ ORDER BY <col_name> ASC;
 
 SELECT * FROM <table_name>
 ORDER BY <col_name> DESC;
+
+SELECT MAX(<col_name>) FROM <table_name>;
+
+SELECT <col1>, count(<col_name>)
+FROM <table_name>
+GROUP BY <col_name>;
+
+SELECT <col_names>, <aggr_function>(<col_name>)
+FROM table_name
+GROUP BY <col_names>
+HAVING <condition>;
+
+SELECT <col_names>
+FROM <table_A>
+INNER JOIN <table_B>
+ON <table_A>.<col_name> = <table_B>.<col_name>;
+
+UPDATE <table_name> SET <col1> = <val1>, <col2> = <val2> WHERE <condition>;
+
+ALTER TABLE <table_name>
+ADD COLUMN <col_name> <datatype> <constraint>;
+
+ALTER TABLE <table_name>
+DROP COLUMN <col_name>;
+
+ALTER TABLE <table_name>
+DROP COLUMN <col_name>;
+
+ALTER TABLE <table_name>
+CHANGE COLUMN <old_name> <new_name> <new_datatype> <new_constraint>;
+
+ALTER TABLE <table_name>
+MODIFY <col_name> <new_datatype> <new_constraint>;
+
+TRUNCATE TABLE <table_name>;
+
+SELECT *
+
+
+
+
+
+FROM <table1> AS <alias_name>
+INNER JOIN <table2>
+ON <alias_name>.<col_name> = <table2>.<col_name>;
+
+SELECT <col_names>
+FROM <tableA>
+LEFT JOIN <tableB>
+ON <tableA>.<col_name> = <tableB>.<col_name>;
+
+SELECT <col_names>
+FROM <tableA>
+RIGHT JOIN <tableB>
+ON <tableA>.<col_name> = <tableB>.<col_name>;
+
+SELECT * FROM <tableA> as a
+LEFT JOIN <tableB> as b
+ON a.<col_name> = b.<col_name>
+UNION
+SELECT * FROM <tableA> as a
+RIGHT JOIN <tableB> as b
+ON a.<col_name> = b.<col_name>;
+
+SELECT * FROM <tableA> as a
+LEFT JOIN <tableB> as b
+ON a.<col_name> = b.<col_name>
+WHERE b.<col_name> IS NULL;
+
+SELECT * FROM <tableA> as a
+RIGHT JOIN <tableB> as b
+ON a.<col_name> = b.<col_name>
+WHERE b.<col_name> IS NULL;
+
+--Self-Join
+SELECT <col_names>
+FROM <table_name> as a
+JOIN <table_name> as b
+ON a.<col1_name> = b.<col2_name>;
+
+--Subqueries can be written inside the select, from and where clauses
+SELECT <col_names>
+FROM <table_name>
+WHERE <col_name> operator
+(<subquery>); --Example : (SELECT AVG(marks) FROM student);
+
+CREATE VIEW <view_name> AS
+SELECT <col_names> FROM <table_name>;
+SELECT * FROM <view_name>;
+
+DELETE FROM <table_name> WHERE <condition>;
 
 DROP TABLE <table_name>;
 
@@ -107,7 +216,21 @@ Note : The values written in the between operator are inclusive of both
 
 Bitwise Operators : 
 &, |
-
+---------------------------------------------------------------------------
+Aggregate Functions : 
+COUNT()
+MAX()
+MIN()
+SUM()
+AVG()
+---------------------------------------------------------------------------
+General Order of writing Clauses : 
+SELECT <col_names>
+FROM <table_name>
+WHERE <condition>
+GROUP BY <col_names>
+HAVING <condition>
+ORDER BY <col_names> ASC<or>DESC;
 ---------------------------------------------------------------------------
 Types of SQL Commands
 
@@ -125,4 +248,44 @@ In the case of multiple columns, any subset except the entire subset of columns 
 
 Foreign Key
 A foreign key is a column(or set of columns) in a table that refers to the primary key(of another table?). There can be multiples foreign keys and they can have duplicate and null values.
+
+Cascading of FK 
+It means to make sure that the foreign keys are updated and deleted accordingly all across the db.
+
+On delete cascade
+When we create a foreign key using this option, it deletes the referencing rows in the child table when the referenced row is deleted inthe parent table which has a primary key.
+
+On update cascade
+When we create a foreign key using UPDATE CASCADE the referecing rows are updated in the child table when the referenced row is updated in the parent table which has a primary key.
+---------------------------------------------------------------------------
+Joins in SQL
+Join is used to combine rows from two or more tables, based on a related column between them.
+
+Inner Join 
+Returns records that have matching values in both tables
+
+Left Outer Join
+Returns records of the first table and the second table where it matches the first
+
+Right Outer Join
+Returns records of the second table and the first table where it matches the first
+
+Full Outer Join
+Returns all records of both tables
+---------------------------------------------------------------------------
+Union
+
+It is used to combine the result-set of two or mroe SELECT statements. Gives UNIQUE records
+
+To use it : 
+-Every SELECT should have same number of columns
+-Columns must have similar data types
+-columns in every SELECT should be in same order
+---------------------------------------------------------------------------
+SQL Sub Queries
+
+A Subquery or Inner query or a Nested Query is a query within another SQL query. They can be used with the SELECT clause or FROM clause or the WHERE clause.
+---------------------------------------------------------------------------
+MySQL Views
+A view is a virtual table based on the result-set of an SQL statement
  
