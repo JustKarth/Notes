@@ -1,0 +1,236 @@
+Docker is used to containerize the environment in which the application is running to maintain consistency across all the systems
+
+A Docker image is like a class. It is an executable that tells how to build the docker container which is the object
+
+Docker daemon is the engine which runs docker
+
+
+---COMMANDS 
+
+docker pull <image_name>
+for pulling an image from docker hub (latest release)
+
+docker run <image_name>
+to build the container
+
+docker run -it <image_name> 
+runs the container in interactive mode
+
+docker ps
+shows all the running containers
+
+docker ps -a
+shows all the containers we have
+
+docker start <container_name>or<container_id>
+docker stop <container_name>or<container_id>
+starts/stops the container we already have
+
+docker rmi <image_name>
+removes a docker image
+
+docker rm <container_name>
+removes a docker container
+
+NOTE : To delete the image, we first need to delete the container made using it if any
+
+ 
+docker pull <image_name>:<version>
+pulls a certain version of the image and only installs uncommon layers if there is another version of the same image
+
+docker run -d <image_name>
+Runs image in detach mode (runs as a background process) which frees up the command prompt for new commands. Used for long running services that don't need direct user interaction
+
+NOTE : -e is used to define environment variables
+
+docker run --name <container_name> -d <image_name>
+run a docker container with a unique name
+
+
+
+---LAYERS IN A DOCKER IMAGE
+Container - When we create a new container, a new writable layer called the container layer is added on top of underlying layers
+--Layers below are immutable
+Layer2
+Layer1 
+Base Layer - Linux based image
+
+
+
+---PORT BINDING
+docker run -p<host_port>:<container_port> <image_name> 
+
+ports of the host machine and the containers are different.
+Mapping the host port to the container port is called port binding
+
+We cannot bind the same port of the host machine to two different containers (duh)
+
+
+
+
+---TROUBLESHOOTING COMMANDS
+
+docker logs <container_id>or<container_name>
+shows us the logs of the container
+
+docker exec -it <container_id> /bin/bash
+docker exec -it <container_id> /bin/sh
+To access bash or shell of the container
+
+
+NOTE : Docker virtualizes only the application layer whereas the VM virtualizes the application layer and the Host OS Kernel layer too. However for VMs the os doesn't matter whereas for docker it is impacted by the os it has
+
+---DEVELOPING WITH DOCKER
+
+For making containers interact with each other we can use docker networks
+
+docker network ls
+lists all the docker networks
+
+docker network create <network_name>
+creates a docker network
+
+
+
+---DOCKER COMPOSE
+Docker Compose is a tool for defining and running multi-container applications
+
+.yaml files are used (yet another markup file)
+the docker commands are run using this 
+
+indentation matters in .yaml
+
+# Below is what a .yaml file looks like
+version: "x.x"
+
+services:
+	<service_name>:
+		image: <image_name>
+		ports:
+		- <host_port>:<container_port>
+		environment:
+			# put env variables here
+		volumes:
+		- host_dir:cont_dir
+
+# Above is what a .yaml file looks like
+
+docker compose -f <file_name>.yaml up -d
+up means create and start the containers in detach mode
+
+docker compose -f <file_name>.yaml down 
+
+NOTE : We don't need to make a docker network while using docker compose as it automatically creates one and places our services in it
+
+NOTE : Docker containers do not have data persistence (data wipe when stopped)
+
+
+
+--DOCKERIZING OUR APP
+test app -> docker image -> container
+
+dockerfile is used for dockerization
+
+dockerfiles depend on a base image (dependencies that exist on the container)
+
+dockerfile instructions : 
+FROM (defines the base image)
+WORKDIR (defines the working directory)
+COPY (copies files/folders from host to the image)
+RUN (runs instructions in the docker image/container)
+CMD (runs only once, it sets the default command a container that uses the image will run)
+EXPOSE (exposes the image's port)
+ENV (defines the environment variables)
+
+
+Docker file is made by creating a file in the application named as Dockerfile without extension
+
+FROM <base_image>
+
+ENV <env_variable1> \
+    <env_variable2>
+
+RUN <commands>
+
+COPY . /appname
+
+CMD ["node", "/appname/server.js"] # according to the way it is in the container
+
+docker build -t <image_name>
+To actually build the docker image from this docker file
+Ex : 
+docker build -t testapp:1.0 .
+
+
+
+---PUBLISHING IMAGES ON DOCKER HUB
+Profile > Repositories > Create a repository
+
+build the image using 
+docker build -t <image_name_from_repository>
+
+log into docker on terminal by
+docker login (gives methods to login)
+
+docker push <image_name>
+
+NOTE : we get the pull command on dockerhub
+
+
+
+---DOCKER VOLUMES
+Volumes are persistent data stores for containers
+Uses space on the host device managed by either host os or docker
+
+docker run -it -v <host_path>:<container_path>  <name>
+
+NOTE : docker volumes share data so the changes in container reflect on the host machine
+
+NOTE : removal of container doesn't automatically remove the data from the host machine
+
+docker volume ls
+list of docker volumes
+
+docker volume create <volume_name>
+Creates a custom docker volume. They are called named volumes.
+
+docker volume rm <volume_name> 
+Removes a named volume
+
+NOTE : Named volumes are isolated when created (not linked to any container)
+
+We use flags for this : 
+--volume (-v) or --mount
+
+Named Volumes : 
+docker run -v <vol_name>:<container_directory>
+
+Anonymous Volumes : 
+docker run -v <mount_path>
+
+Bind Mount : 
+docker run -v <host_directory>:<container_directory>
+
+NOTE : In the first two ways, docker manages volumes but in Bind Mount the host system's OS handles it due to presence of host directory path so it needs the VFS(Virutal File System) (or smth like that, idk check it if ur reading this rn)
+
+docker volume prune
+Targets anonymous volumes and removes them when unused
+
+---DOCKER NETWORKS
+How containers interact with each other/smth outside
+
+3 drivers : bridge, host, null
+
+When we create a network it uses a bridge driver by default
+
+Bridge driver : containers connect to the bridge (kind of like wire topology?)
+
+Two types of bridge network : default, custom
+default one is default
+
+host network : the container uses the same network as the host 
+
+null network : a completely isolated container
+
+Windows : C:\ProgramData\docker\volumes
+Mac/Linux : /var/lib/docker/volumes
